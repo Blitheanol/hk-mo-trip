@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <!-- iOS Safari PWA / Add to Home Screen Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="澳港9日遊" />
   <meta name="theme-color" content="#F7F6F2" />
   <title>澳門 2 日 + 香港 7 日 | 2/27 - 3/7</title>
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter + Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -42,56 +40,23 @@
   </script>
 
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-    html, body {
-      background-color: #F7F6F2;
-      color: #1E293B;
-      overscroll-behavior-y: none;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .pt-safe {
-      padding-top: max(env(safe-area-inset-top), 12px);
-    }
-    .pb-safe {
-      padding-bottom: max(env(safe-area-inset-bottom), 14px);
-    }
-    .pb-tab-bar {
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
-    }
-    .fab-bottom {
-      bottom: calc(82px + env(safe-area-inset-bottom));
-    }
-    @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .animate-slide-up {
-      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
-    }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body { background-color: #F7F6F2; color: #1E293B; overscroll-behavior-y: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
+    .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 14px); }
+    .pb-tab-bar { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .fab-bottom { bottom: calc(82px + env(safe-area-inset-bottom)); }
+    @keyframes slideUp { from { transform: translateY(100%); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+    .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="font-sans antialiased">
 
-  <!-- App Shell -->
   <div id="app" class="max-w-md mx-auto min-h-screen bg-surface relative shadow-2xl sm:border-x sm:border-slate-200/70">
-
-    <!-- Sticky Header -->
     <header class="sticky top-0 z-30 bg-surface/88 backdrop-blur-xl border-b border-slate-200/60 pt-safe px-4 pb-3">
       <div class="flex items-center justify-between">
         <div>
@@ -111,32 +76,16 @@
           </div>
         </div>
       </div>
-
-      <!-- Horizontal Day Selector (Visible on 行程 Tab) -->
-      <div id="day-selector-wrapper" class="mt-3 -mx-4 px-4 overflow-x-auto no-scrollbar flex gap-2 pb-0.5">
-        <!-- Populated by JS -->
-      </div>
+      <div id="day-selector-wrapper" class="mt-3 -mx-4 px-4 overflow-x-auto no-scrollbar flex gap-2 pb-0.5"></div>
     </header>
 
-    <!-- Main Content -->
     <main class="px-4 pt-3 pb-tab-bar">
-
-      <!-- TAB 1: 行程 -->
       <section id="tab-itinerary" class="space-y-3">
-        <!-- Day Summary Card -->
-        <div id="day-summary-card" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Itinerary Cards -->
-        <div id="itinerary-list" class="space-y-2.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="day-summary-card" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between"></div>
+        <div id="itinerary-list" class="space-y-2.5"></div>
       </section>
 
-      <!-- TAB 2: 清單 -->
       <section id="tab-checklist" class="hidden space-y-3">
-        <!-- Progress Card -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
           <div class="flex items-center justify-between mb-2">
             <span class="text-sm font-bold text-slate-800">行前打包與證件進度</span>
@@ -147,42 +96,30 @@
           </div>
         </div>
 
-        <!-- Important Reminders Card -->
         <div class="bg-amber-50/80 border border-amber-200/70 rounded-2xl p-3.5 text-xs text-amber-900 space-y-1.5 leading-relaxed">
           <div class="font-bold flex items-center gap-1.5"><span>💡</span><span>港澳實用小提醒</span></div>
           <p>• <strong>插座電壓</strong>：澳門與香港皆為 220V、<strong>英規三腳扁頭（G型）</strong>，請務必帶轉接頭。</p>
-          <p>• <strong>貨幣通用</strong>：港幣 (HKD) 在澳門通常可 1:1 使用，但找零可能是澳門幣 (MOP)，建議留少量 MOP 在澳門用完。</p>
-          <p>• <strong>交通卡片</strong>：香港可直接將「八達通」加入 iPhone Apple Wallet；過海往香港可選金巴或噴射飛航。</p>
+          <p>• <strong>貨幣通用</strong>：港幣 (HKD) 在澳門通常可 1:1 使用，但找零可能是澳門幣 (MOP)。</p>
+          <p>• <strong>交通卡片</strong>：香港可直接將「八達通」加入 iPhone Apple Wallet。</p>
         </div>
 
-        <!-- Add Checklist Item -->
         <form onsubmit="addChecklistItem(event)" class="flex gap-2">
           <input id="new-checklist-input" type="text" placeholder="新增必帶物品（如：雨傘、牙刷）..." class="flex-1 bg-white border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
-          <button type="submit" class="bg-brand-500 hover:bg-brand-600 active:scale-95 transition text-white font-semibold px-4 rounded-2xl text-sm shadow-sm shrink-0">
-            新增
-          </button>
+          <button type="submit" class="bg-brand-500 hover:bg-brand-600 active:scale-95 transition text-white font-semibold px-4 rounded-2xl text-sm shadow-sm shrink-0">新增</button>
         </form>
 
-        <!-- Checklist Items -->
-        <div id="checklist-items" class="space-y-2">
-          <!-- Populated by JS -->
-        </div>
+        <div id="checklist-items" class="space-y-2"></div>
 
-        <!-- Reset Data Card -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between mt-4">
           <div>
             <h4 class="font-bold text-slate-800 text-xs">資料管理</h4>
             <p class="text-[11px] text-slate-400 mt-0.5">還原為預設 9 日行程與記帳</p>
           </div>
-          <button onclick="openResetConfirm()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 font-semibold text-xs hover:bg-rose-100 active:scale-95 transition">
-            重置資料
-          </button>
+          <button onclick="openResetConfirm()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 font-semibold text-xs hover:bg-rose-100 active:scale-95 transition">重置資料</button>
         </div>
       </section>
 
-      <!-- TAB 3: 記帳 -->
       <section id="tab-expense" class="hidden space-y-3">
-        <!-- Summary Card -->
         <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-5 shadow-md">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-300">目前總花費（折算 HKD）</span>
@@ -192,47 +129,26 @@
             <div class="text-3xl font-bold tracking-tight" id="expense-total-hkd">HK$0</div>
             <div class="text-sm font-semibold text-brand-400" id="expense-total-twd">≈ NT$0</div>
           </div>
-
-          <!-- Currency Breakdown -->
-          <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-white/15 text-center" id="expense-currency-breakdown">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Payment Method Breakdown -->
-          <div class="mt-3 pt-3 border-t border-white/15 space-y-1.5" id="expense-method-breakdown">
-            <!-- Populated by JS -->
-          </div>
-
-          <div class="text-[10px] text-slate-400 mt-3">
-            參考匯率：1 MOP ≈ 0.97 HKD ｜ 1 HKD ≈ 4.17 TWD
-          </div>
+          <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-white/15 text-center" id="expense-currency-breakdown"></div>
+          <div class="mt-3 pt-3 border-t border-white/15 space-y-1.5" id="expense-method-breakdown"></div>
+          <div class="text-[10px] text-slate-400 mt-3">參考匯率：1 MOP ≈ 0.97 HKD ｜ 1 HKD ≈ 4.17 TWD</div>
         </div>
 
-        <!-- Add Expense Button -->
         <button onclick="openExpenseModal()" class="w-full py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-600 active:scale-[0.99] transition text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-1.5">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
           <span>記一筆旅遊花費</span>
         </button>
 
-        <!-- Payment Method Filter Chips -->
-        <div id="expense-filter-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Expense List -->
-        <div id="expense-list" class="space-y-2">
-          <!-- Populated by JS -->
-        </div>
+        <div id="expense-filter-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="expense-list" class="space-y-2"></div>
       </section>
     </main>
 
-    <!-- Floating Action Button (FAB) -->
     <button id="fab-add-item" onclick="handleFabClick()" aria-label="新增" class="fixed right-4 sm:right-[max(1rem,calc(50%-208px))] fab-bottom z-30 h-14 px-5 rounded-full bg-brand-500 hover:bg-brand-600 active:scale-95 transition text-white shadow-lg shadow-brand-500/30 flex items-center gap-1.5 font-bold text-sm">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
       <span id="fab-label">新增行程</span>
     </button>
 
-    <!-- Fixed Bottom Tab Bar (iOS Frosted Glass Style) -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/88 backdrop-blur-xl border-t border-slate-200/70 pb-safe pt-2 px-6">
       <div class="grid grid-cols-3 gap-2">
         <button onclick="switchTab('itinerary')" id="nav-itinerary" class="flex flex-col items-center gap-1 py-1 text-brand-500 transition">
@@ -250,7 +166,7 @@
       </div>
     </nav>
 
-    <!-- Slide-up Modal: Edit / Add Itinerary Item -->
+    <!-- Modals -->
     <div id="item-modal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px] animate-fade-in">
       <div class="w-full max-w-md bg-white rounded-t-3xl p-5 pb-safe max-h-[90vh] overflow-y-auto animate-slide-up shadow-2xl">
         <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
@@ -259,19 +175,18 @@
             <h3 id="item-modal-title" class="text-lg font-bold text-slate-900">新增行程</h3>
             <p id="item-modal-subtitle" class="text-xs text-slate-400 mt-0.5"></p>
           </div>
-          <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">✕</button>
+          <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">✕</button>
         </div>
-
         <form onsubmit="saveItineraryItem(event)" class="space-y-3.5">
           <input type="hidden" id="edit-item-id" />
           <div class="grid grid-cols-3 gap-3">
-            <div class="col-span-1">
+            <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">時間</label>
-              <input id="input-time" type="text" placeholder="09:30" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+              <input id="input-time" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
             </div>
             <div class="col-span-2">
               <label class="block text-xs font-semibold text-slate-600 mb-1">分類</label>
-              <select id="input-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+              <select id="input-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
                 <option value="景點">📍 景點</option>
                 <option value="美食">🍜 美食</option>
                 <option value="交通">🚇 交通</option>
@@ -280,62 +195,51 @@
               </select>
             </div>
           </div>
-
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">景點 / 活動名稱</label>
-            <input id="input-title" type="text" placeholder="例如：大三巴牌坊 & 大砲台" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            <input id="input-title" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
           </div>
-
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Google Maps 搜尋關鍵字或連結（選填）</label>
-            <input id="input-map-query" type="text" placeholder="留空會自動用景點名稱搜尋（亦可貼上 Google Maps 網址）" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            <input id="input-map-query" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
           </div>
-
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">預估花費 (HKD / MOP)</label>
-            <input id="input-cost" type="number" min="0" placeholder="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">預估花費</label>
+            <input id="input-cost" type="number" min="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
           </div>
-
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">備註 / 交通或預約提醒</label>
-            <textarea id="input-notes" rows="2" placeholder="例如：必點推薦、建議提早訂位..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"></textarea>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">備註</label>
+            <textarea id="input-notes" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm resize-none"></textarea>
           </div>
-
           <div class="flex gap-2.5 pt-2">
-            <button type="button" id="btn-delete-item" onclick="deleteCurrentItem()" class="hidden px-4 py-3 rounded-2xl bg-rose-50 text-rose-600 font-semibold text-sm hover:bg-rose-100">
-              刪除
-            </button>
-            <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-500 text-white font-semibold text-sm hover:bg-brand-600 shadow-sm">
-              儲存行程
-            </button>
+            <button type="button" id="btn-delete-item" onclick="deleteCurrentItem()" class="hidden px-4 py-3 rounded-2xl bg-rose-50 text-rose-600 font-semibold text-sm">刪除</button>
+            <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-500 text-white font-semibold text-sm">儲存行程</button>
           </div>
         </form>
       </div>
     </div>
 
-    <!-- Slide-up Modal: Add / Edit Expense -->
     <div id="expense-modal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px] animate-fade-in">
       <div class="w-full max-w-md bg-white rounded-t-3xl p-5 pb-safe max-h-[90vh] overflow-y-auto animate-slide-up shadow-2xl">
         <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
         <div class="flex items-center justify-between mb-4">
           <h3 id="expense-modal-title" class="text-lg font-bold text-slate-900">新增旅遊支出</h3>
-          <button onclick="closeExpenseModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">✕</button>
+          <button onclick="closeExpenseModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">✕</button>
         </div>
-
         <form onsubmit="saveExpense(event)" class="space-y-3.5">
           <input type="hidden" id="edit-exp-id" />
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">消費項目</label>
-            <input id="exp-title" type="text" placeholder="例如：黃枝記午餐、金巴車票、迪士尼午餐" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            <input id="exp-title" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">金額</label>
-              <input id="exp-amount" type="number" min="0.1" step="0.1" placeholder="250" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+              <input id="exp-amount" type="number" min="0.1" step="0.1" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">幣別</label>
-              <select id="exp-currency" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+              <select id="exp-currency" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
                 <option value="HKD">HKD (港幣)</option>
                 <option value="MOP">MOP (澳門幣)</option>
                 <option value="TWD">TWD (台幣)</option>
@@ -345,56 +249,26 @@
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">支付方式</label>
             <div class="grid grid-cols-3 gap-2">
-              <label class="cursor-pointer">
-                <input type="radio" name="exp-method" value="信用卡" checked class="peer hidden" />
-                <div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600 transition">
-                  💳 信用卡
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="exp-method" value="現金" class="peer hidden" />
-                <div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600 transition">
-                  💵 現金
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="exp-method" value="八達通" class="peer hidden" />
-                <div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600 transition">
-                  🚇 八達通
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="exp-method" value="行動支付" class="peer hidden" />
-                <div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600 transition">
-                  📱 行動支付
-                </div>
-              </label>
-              <label class="cursor-pointer col-span-2">
-                <input type="radio" name="exp-method" value="其他" class="peer hidden" />
-                <div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600 transition">
-                  🧾 其他
-                </div>
-              </label>
+              <label class="cursor-pointer"><input type="radio" name="exp-method" value="信用卡" checked class="peer hidden" /><div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600">💳 信用卡</div></label>
+              <label class="cursor-pointer"><input type="radio" name="exp-method" value="現金" class="peer hidden" /><div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600">💵 現金</div></label>
+              <label class="cursor-pointer"><input type="radio" name="exp-method" value="八達通" class="peer hidden" /><div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600">🚇 八達通</div></label>
+              <label class="cursor-pointer"><input type="radio" name="exp-method" value="行動支付" class="peer hidden" /><div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600">📱 行動支付</div></label>
+              <label class="cursor-pointer col-span-2"><input type="radio" name="exp-method" value="其他" class="peer hidden" /><div class="text-center py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold peer-checked:bg-brand-50 peer-checked:border-brand-500 peer-checked:text-brand-600">🧾 其他</div></label>
             </div>
           </div>
           <div class="flex gap-2.5 pt-2">
-            <button type="button" id="btn-delete-exp" onclick="deleteCurrentExpense()" class="hidden px-4 py-3 rounded-2xl bg-rose-50 text-rose-600 font-semibold text-sm hover:bg-rose-100">
-              刪除
-            </button>
-            <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-500 text-white font-semibold text-sm hover:bg-brand-600 shadow-sm">
-              儲存記帳
-            </button>
+            <button type="button" id="btn-delete-exp" onclick="deleteCurrentExpense()" class="hidden px-4 py-3 rounded-2xl bg-rose-50 text-rose-600 font-semibold text-sm">刪除</button>
+            <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-500 text-white font-semibold text-sm">儲存記帳</button>
           </div>
         </form>
       </div>
     </div>
 
-    <!-- Custom Confirm Modal for Reset -->
     <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-slate-900/40 backdrop-blur-[2px] animate-fade-in">
       <div class="w-full max-w-xs bg-white rounded-3xl p-5 shadow-2xl text-center">
         <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-2xl mx-auto mb-3">🔄</div>
         <h3 class="font-bold text-slate-900 text-base">要重置預設行程嗎？</h3>
-        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">這將還原「先澳門 2 天、後香港 7 天」的預設行程、行前清單與範例記帳，您自行編輯的內容會被覆蓋。</p>
+        <p class="text-xs text-slate-500 mt-1.5">這將還原預設行程、行前清單與範例記帳。</p>
         <div class="grid grid-cols-2 gap-2.5 mt-5">
           <button onclick="closeResetConfirm()" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">取消</button>
           <button onclick="confirmResetData()" class="py-2.5 rounded-xl bg-rose-500 text-white font-semibold text-sm">確定重置</button>
@@ -402,58 +276,45 @@
       </div>
     </div>
 
-    <!-- Cloud Room / Share Modal -->
     <div id="room-modal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px] animate-fade-in">
       <div class="w-full max-w-md bg-white rounded-t-3xl p-5 pb-safe animate-slide-up shadow-2xl space-y-4">
         <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
           <div>
             <h3 class="text-lg font-bold text-slate-900">雙人雲端同步設定</h3>
-            <p class="text-xs text-slate-400 mt-0.5">旅伴輸入相同房號（或開同一個分享連結）即可即時共編</p>
+            <p class="text-xs text-slate-400 mt-0.5">旅伴輸入相同房號即可即時共編</p>
           </div>
           <button onclick="closeRoomModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">✕</button>
         </div>
-
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">行程房號 / 分享碼</label>
           <div class="flex gap-2">
-            <input id="input-room-code" type="text" placeholder="例如：HKMO-2027" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            <input id="input-room-code" type="text" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm uppercase" />
             <button onclick="applyRoomCode()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shrink-0">切換房號</button>
           </div>
         </div>
-
         <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="copyShareLink()" class="py-3 rounded-2xl bg-brand-50 text-brand-600 font-semibold text-xs hover:bg-brand-100 transition">
-            📋 複製旅伴分享連結
-          </button>
-          <button onclick="forceReloadNoCache()" class="py-3 rounded-2xl bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 transition">
-            ⚡ 強制清除快取重整
-          </button>
+          <button onclick="copyShareLink()" class="py-3 rounded-2xl bg-brand-50 text-brand-600 font-semibold text-xs">📋 複製旅伴分享連結</button>
+          <button onclick="forceReloadNoCache()" class="py-3 rounded-2xl bg-slate-100 text-slate-700 font-semibold text-xs">⚡ 強制清除快取重整</button>
         </div>
-
         <div class="bg-slate-50 rounded-2xl p-3 text-[11px] text-slate-500 leading-relaxed">
           <div>• 目前同步狀態：<strong id="modal-sync-status" class="text-slate-700">連線中</strong></div>
           <div>• 目前裝置 ID：<span id="modal-user-id" class="font-mono break-all text-slate-600">-</span></div>
-          <div class="mt-1">• 若顯示單機模式：請在 <code class="text-slate-700">index.html</code> 的 <code class="text-slate-700">MANUAL_FIREBASE_CONFIG</code> 填入 Firebase 金鑰後重新上傳。</div>
         </div>
       </div>
     </div>
 
-    <!-- Toast -->
-    <div id="toast" class="pointer-events-none opacity-0 fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg transition-all duration-300">
-      已儲存
-    </div>
+    <div id="toast" class="pointer-events-none opacity-0 fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg transition-all duration-300">已儲存</div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'macau2-hk7-trip';
 
-    // 部署到 GitHub Pages 時，可在此填入 Firebase Web App 設定以啟用雙人雲端同步；
-    // 若欄位仍為空字串，程式會自動退回「單機模式」。
+    // 貼上 Firebase Web App 的 6 個欄位（保持純字串，不要有 ] 或多餘符號）
     const MANUAL_FIREBASE_CONFIG = {
       apiKey: 'AIzaSyBRjQAAL-Ph3kGpf-AkY0blHKtXKnmDFI0',
       authDomain: 'hk-mo-trip.firebaseapp.com',
@@ -463,12 +324,29 @@
       appId: '1:1085371028147:web:a343634a289c51b6d696c6'
     };
 
+    const CATEGORY_META = {
+      '景點': { emoji: '📍', bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200/70' },
+      '美食': { emoji: '🍜', bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200/70' },
+      '交通': { emoji: '🚇', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200/70' },
+      '樂園': { emoji: '🏰', bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200/70' },
+      '購物': { emoji: '🛍️', bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200/70' },
+    };
+
+    const PAYMENT_METHODS = {
+      '信用卡': { emoji: '💳', bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200/70' },
+      '現金': { emoji: '💵', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200/70' },
+      '八達通': { emoji: '🚇', bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200/70' },
+      '行動支付': { emoji: '📱', bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200/70' },
+      '其他': { emoji: '🧾', bg: 'bg-slate-100', text: 'text-slate-700', border: 'border-slate-200/70' },
+    };
+
+    const RATE_TO_HKD = { HKD: 1, MOP: 0.97, TWD: 1 / 4.17 };
+    const HKD_TO_TWD = 4.17;
+
     function resolveFirebaseConfig() {
       if (typeof __firebase_config !== 'undefined' && __firebase_config) {
         try {
-          return typeof __firebase_config === 'string'
-            ? JSON.parse(__firebase_config)
-            : __firebase_config;
+          return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
         } catch (e) {
           console.warn('無法解析注入的 Firebase 設定', e);
         }
@@ -478,6 +356,71 @@
       }
       return null;
     }
+
+    function getDefaultData() {
+      return {
+        days: [
+          {
+            day: 1, date: '2/27', weekday: '六', tag: '澳門', title: '抵達澳門、氹仔路氹城',
+            items: [
+              { id: 'd1-1', time: '10:30', category: '交通', title: '抵達澳門國際機場 / 飯店寄放行李', cost: 0, notes: '先寄放行李，輕裝開始行程', done: false },
+              { id: 'd1-2', time: '12:00', category: '美食', title: '議事亭前地 & 黃枝記雲吞麵', cost: 180, notes: '必點鮮蝦雲吞麵、蝦子撈麵', done: false },
+              { id: 'd1-3', time: '14:00', category: '景點', title: '大三巴牌坊 & 戀愛巷', cost: 0, notes: '順遊大砲台俯瞰澳門市景', done: false },
+              { id: 'd1-4', time: '18:30', category: '景點', title: '威尼斯人 / 巴黎人夜景', cost: 0, notes: '拍巴黎鐵塔與運河燈光', done: false },
+            ]
+          },
+          {
+            day: 2, date: '2/28', weekday: '日', tag: '澳門', title: '官也街美食 & 過海往香港',
+            items: [
+              { id: 'd2-1', time: '10:00', category: '美食', title: '官也街早午餐 & 葡撻', cost: 150, notes: '買手信與豬扒包', done: false },
+              { id: 'd2-2', time: '15:30', category: '交通', title: '港珠澳大橋金巴前往香港', cost: 130, notes: '預留通關與搭接駁車時間', done: false },
+              { id: 'd2-3', time: '19:30', category: '景點', title: '尖沙咀海港城 & 維港夜景', cost: 0, notes: '飯店 Check-in 後散步', done: false },
+            ]
+          },
+          {
+            day: 3, date: '3/1', weekday: '一', tag: '香港', title: '中環半山扶梯 & 太平山',
+            items: [
+              { id: 'd3-1', time: '10:00', category: '美食', title: '蘭芳園 / 蓮香樓飲茶', cost: 160, notes: '體驗港式早餐', done: false },
+              { id: 'd3-2', time: '17:30', category: '景點', title: '山頂纜車 & 凌霄閣看夕陽', cost: 150, notes: '建議提前購票', done: false },
+            ]
+          },
+          {
+            day: 4, date: '3/2', weekday: '二', tag: '迪士尼', title: '香港迪士尼樂園全日',
+            items: [
+              { id: 'd4-1', time: '09:30', category: '樂園', title: '香港迪士尼樂園入園', cost: 0, notes: '先衝熱門設施，晚上看煙花', done: false },
+            ]
+          },
+          {
+            day: 5, date: '3/3', weekday: '三', tag: '香港', title: '西九龍文化區 & 旺角',
+            items: [
+              { id: 'd5-1', time: '11:00', category: '景點', title: 'M+ 博物館 / 西九海濱', cost: 120, notes: '吹海風拍照', done: false },
+              { id: 'd5-2', time: '19:00', category: '購物', title: '旺角西洋菜街 & 女人街', cost: 200, notes: '逛街吃宵夜', done: false },
+            ]
+          },
+          {
+            day: 6, date: '3/4', weekday: '四', tag: '香港', title: '昂坪 360 & 大澳漁村',
+            items: [
+              { id: 'd6-1', time: '10:30', category: '交通', title: '昂坪 360 水晶纜車', cost: 270, notes: '留意纜車維修公告', done: false },
+            ]
+          },
+          {
+            day: 7, date: '3/5', weekday: '五', tag: '香港', title: '銅鑼灣 & 灣仔散策',
+            items: [
+              { id: 'd7-1', time: '13:00', category: '美食', title: '叮叮車巡禮 & 灣仔美食', cost: 140, notes: '體驗雙層電車', done: false },
+            ]
+          },
+          {
+            day: 8, date: '3/6', weekday: '六', tag: '香港', title: '最後採買 & 維港補拍',
+            items: [
+              { id: 'd8-1', time: '15:00', category: '購物', title: '藥妝與伴手禮補貨', cost: 300, notes: '整理行李', done: false },
+            ]
+          },
+          {
+            day: 9, date: '3/7', weekday: '日', tag: '香港', title: '機場快線 & 返台',
+            items: [
+              { id: 'd9-1', time: '11:00', category: '交通', title: '前往香港國際機場', cost: 220, notes: '預留退稅與登機時間', done: false },
+            ]
+          }
         ],
         checklist: [
           { id: 'c1', text: '護照 & 台胞證 / 港簽（確認效期 6 個月以上）', done: true },
@@ -486,7 +429,7 @@
           { id: 'c4', text: '港澳通用網卡 / eSIM', done: false },
           { id: 'c5', text: '港幣 (HKD) 與少量澳門幣 (MOP) 現金', done: false },
           { id: 'c6', text: '香港迪士尼門票 QR Code & 官方 App', done: false },
-          { id: 'c7', text: '好走的球鞋（港澳自由行每天走很多路）', done: false },
+          { id: 'c7', text: '好走的球鞋', done: false },
           { id: 'c8', text: '個人常備藥品 & 摺疊雨傘', done: false }
         ],
         expenses: [
@@ -500,8 +443,7 @@
     function getInitialRoomCode() {
       const urlParams = new URLSearchParams(window.location.search);
       const fromUrl = (urlParams.get('room') || '').trim().toUpperCase();
-      if (fromUrl) return fromUrl.replace(/[^A-Z0-9_-]/g, '') || 'HKMO-2027';
-      return 'HKMO-2027';
+      return fromUrl ? (fromUrl.replace(/[^A-Z0-9_-]/g, '') || 'HKMO-2027') : 'HKMO-2027';
     }
 
     let roomCode = getInitialRoomCode();
@@ -509,12 +451,7 @@
     let currentDayIndex = 0;
     let currentTab = 'itinerary';
     let expenseFilter = '全部';
-
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeDoc = null;
-    let isApplyingRemote = false;
+    let db = null, auth = null, currentUser = null, unsubscribeDoc = null, isApplyingRemote = false;
 
     function updateSyncBadge(statusText, colorClass) {
       const dot = document.getElementById('sync-dot');
@@ -534,23 +471,20 @@
       if (isApplyingRemote) return;
       const docRef = getTripDocRef();
       if (!docRef) {
-        updateSyncBadge('本機暫存', 'bg-amber-400');
+        updateSyncBadge('單機模式', 'bg-slate-400');
         return;
       }
       try {
         updateSyncBadge('儲存中', 'bg-sky-400');
         await setDoc(docRef, {
-          days: state.days,
-          checklist: state.checklist,
-          expenses: state.expenses,
-          updatedAt: Date.now(),
-          updatedBy: currentUser.uid
+          days: state.days, checklist: state.checklist, expenses: state.expenses,
+          updatedAt: Date.now(), updatedBy: currentUser.uid
         }, { merge: true });
         updateSyncBadge('已同步', 'bg-emerald-500');
       } catch (e) {
         console.warn('Firestore 寫入失敗', e);
         updateSyncBadge('同步失敗', 'bg-rose-500');
-        showToast('雲端同步失敗，請稍後再試');
+        showToast('雲端同步失敗，請檢查 Firestore 規則');
       }
     }
 
@@ -562,47 +496,38 @@
     }
 
     function subscribeToRoom() {
-      if (unsubscribeDoc) {
-        unsubscribeDoc();
-        unsubscribeDoc = null;
-      }
+      if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
       const docRef = getTripDocRef();
       if (!docRef) {
-        updateSyncBadge('離線模式', 'bg-slate-400');
+        updateSyncBadge('單機模式', 'bg-slate-400');
         renderAll();
         return;
       }
-
       updateSyncBadge('連線中', 'bg-amber-400');
-      unsubscribeDoc = onSnapshot(
-        docRef,
-        async (snap) => {
-          if (!snap.exists()) {
-            const initial = getDefaultData();
-            isApplyingRemote = true;
-            state = initial;
-            renderAll();
-            isApplyingRemote = false;
-            await saveState();
-            return;
-          }
-          const data = snap.data();
+      unsubscribeDoc = onSnapshot(docRef, async (snap) => {
+        if (!snap.exists()) {
           isApplyingRemote = true;
-          state = {
-            days: Array.isArray(data.days) ? data.days : getDefaultData().days,
-            checklist: Array.isArray(data.checklist) ? data.checklist : getDefaultData().checklist,
-            expenses: Array.isArray(data.expenses) ? data.expenses : getDefaultData().expenses,
-          };
-          if (currentDayIndex >= state.days.length) currentDayIndex = 0;
+          state = getDefaultData();
           renderAll();
           isApplyingRemote = false;
-          updateSyncBadge('已同步', 'bg-emerald-500');
-        },
-        (err) => {
-          console.warn('Firestore 監聽失敗', err);
-          updateSyncBadge('連線異常', 'bg-rose-500');
+          await saveState();
+          return;
         }
-      );
+        const data = snap.data();
+        isApplyingRemote = true;
+        state = {
+          days: Array.isArray(data.days) && data.days.length ? data.days : getDefaultData().days,
+          checklist: Array.isArray(data.checklist) ? data.checklist : getDefaultData().checklist,
+          expenses: Array.isArray(data.expenses) ? data.expenses : getDefaultData().expenses,
+        };
+        if (currentDayIndex >= state.days.length) currentDayIndex = 0;
+        renderAll();
+        isApplyingRemote = false;
+        updateSyncBadge('已同步', 'bg-emerald-500');
+      }, (err) => {
+        console.warn('Firestore 監聽失敗', err);
+        updateSyncBadge('連線異常', 'bg-rose-500');
+      });
     }
 
     async function initCloudSync() {
@@ -616,7 +541,6 @@
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
-
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
         } else {
@@ -625,22 +549,10 @@
         currentUser = auth.currentUser;
         const uidEl = document.getElementById('modal-user-id');
         if (uidEl && currentUser) uidEl.textContent = currentUser.uid;
-
-        const docRef = getTripDocRef();
-        if (docRef) {
-          const snap = await getDoc(docRef);
-          if (!snap.exists()) {
-            await setDoc(docRef, {
-              ...getDefaultData(),
-              updatedAt: Date.now(),
-              updatedBy: currentUser.uid
-            });
-          }
-        }
         subscribeToRoom();
       } catch (e) {
         console.warn('初始化雲端同步失敗', e);
-        updateSyncBadge('離線模式', 'bg-rose-500');
+        updateSyncBadge('單機模式', 'bg-rose-500');
         renderAll();
       }
     }
@@ -658,47 +570,28 @@
       }, 2000);
     }
 
-    function selectDay(idx) {
-      currentDayIndex = idx;
-      renderDaySelector();
-      renderItinerary();
-    }
+    function selectDay(idx) { currentDayIndex = idx; renderDaySelector(); renderItinerary(); }
+    function handleFabClick() { currentTab === 'expense' ? openExpenseModal() : openItemModal(); }
 
-    function handleFabClick() {
-      if (currentTab === 'expense') {
-        openExpenseModal();
-      } else {
-        openItemModal();
-      }
-    }
-
-    // Tab Navigation
     function switchTab(tab) {
       currentTab = tab;
       ['itinerary', 'checklist', 'expense'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         const navBtn = document.getElementById(`nav-${t}`);
-        if (t === tab) {
-          navBtn.classList.remove('text-slate-400');
-          navBtn.classList.add('text-brand-500');
-        } else {
-          navBtn.classList.add('text-slate-400');
-          navBtn.classList.remove('text-brand-500');
-        }
+        navBtn.classList.toggle('text-brand-500', t === tab);
+        navBtn.classList.toggle('text-slate-400', t !== tab);
       });
       document.getElementById('day-selector-wrapper').classList.toggle('hidden', tab !== 'itinerary');
       const fab = document.getElementById('fab-add-item');
       const fabLabel = document.getElementById('fab-label');
-      if (tab === 'checklist') {
-        fab.classList.add('hidden');
-      } else {
+      if (tab === 'checklist') fab.classList.add('hidden');
+      else {
         fab.classList.remove('hidden');
         fabLabel.textContent = tab === 'expense' ? '新增記帳' : '新增行程';
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Day Selector
     function renderDaySelector() {
       const container = document.getElementById('day-selector-wrapper');
       container.innerHTML = state.days.map((d, idx) => {
@@ -706,9 +599,7 @@
         const tagColor = d.tag === '澳門' ? 'text-emerald-600' : d.tag === '迪士尼' ? 'text-indigo-600' : 'text-rose-500';
         return `
           <button onclick="selectDay(${idx})" class="shrink-0 flex flex-col items-center px-3.5 py-2 rounded-2xl border transition active:scale-95 ${
-            isActive
-              ? 'bg-slate-900 text-white border-slate-900 shadow-md'
-              : 'bg-white text-slate-700 border-slate-200/80 hover:border-slate-300'
+            isActive ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-white text-slate-700 border-slate-200/80'
           }">
             <span class="text-[10px] font-semibold ${isActive ? 'text-slate-300' : 'text-slate-400'}">Day ${d.day}</span>
             <span class="text-sm font-bold leading-tight mt-0.5">${d.date} <span class="text-[11px] font-medium ${isActive ? 'text-slate-200' : 'text-slate-500'}">(${d.weekday})</span></span>
@@ -717,26 +608,19 @@
         `;
       }).join('');
     }
+
     function buildMapUrl(item, dayTag) {
       const custom = (item.mapQuery || '').trim();
-      if (custom.startsWith('http://') || custom.startsWith('https://')) {
-        return custom;
-      }
-      const region = dayTag === '澳門' ? '澳門' : '香港';
-      const query = custom || `${item.title} ${region}`;
+      if (custom.startsWith('http://') || custom.startsWith('https://')) return custom;
+      const query = custom || `${item.title} ${dayTag === '澳門' ? '澳門' : '香港'}`;
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     }
 
-    // Itinerary List
     function renderItinerary() {
-      const dayObj = state.days[currentDayIndex];
+      const dayObj = state.days[currentDayIndex] || state.days[0];
       const completedCount = dayObj.items.filter(i => i.done).length;
       const totalCost = dayObj.items.reduce((sum, i) => sum + (Number(i.cost) || 0), 0);
-      const badgeStyle = dayObj.tag === '澳門'
-        ? 'bg-emerald-50 text-emerald-700'
-        : dayObj.tag === '迪士尼'
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'bg-rose-50 text-rose-600';
+      const badgeStyle = dayObj.tag === '澳門' ? 'bg-emerald-50 text-emerald-700' : dayObj.tag === '迪士尼' ? 'bg-indigo-50 text-indigo-700' : 'bg-rose-50 text-rose-600';
 
       document.getElementById('day-summary-card').innerHTML = `
         <div class="min-w-0">
@@ -753,47 +637,30 @@
       `;
 
       const listEl = document.getElementById('itinerary-list');
-      if (dayObj.items.length === 0) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm border border-dashed border-slate-200">這一天還沒有行程，點右下角「＋新增行程」開始規劃吧！</div>`;
-        return;
-      }
-
       listEl.innerHTML = dayObj.items.map((item, idx) => {
         const meta = CATEGORY_META[item.category] || CATEGORY_META['景點'];
         const mapUrl = buildMapUrl(item, dayObj.tag);
         return `
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 transition ${item.done ? 'opacity-65 bg-slate-50/80' : ''}">
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 ${item.done ? 'opacity-65 bg-slate-50/80' : ''}">
             <div class="flex items-start gap-3">
-              <!-- Checkbox -->
-              <button onclick="toggleItemDone('${item.id}')" class="mt-0.5 shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition ${
-                item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white hover:border-brand-400'
-              }">
-                ${item.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' : ''}
-              </button>
-
-              <!-- Card Body (Click to Edit) -->
+              <button onclick="toggleItemDone('${item.id}')" class="mt-0.5 shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'
+              }">${item.done ? '✓' : ''}</button>
               <div class="flex-1 min-w-0 cursor-pointer" onclick="openItemModal('${item.id}')">
                 <div class="flex items-center flex-wrap gap-1.5 mb-1">
-                  <span class="text-xs font-bold text-slate-500 tabular-nums">${item.time}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${meta.bg} ${meta.text} ${meta.border}">
-                    ${meta.emoji} ${item.category}
-                  </span>
+                  <span class="text-xs font-bold text-slate-500">${item.time}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${meta.bg} ${meta.text} ${meta.border}">${meta.emoji} ${item.category}</span>
                   ${Number(item.cost) > 0 ? `<span class="text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">$${item.cost}</span>` : ''}
                 </div>
-                <h3 class="text-sm font-bold text-slate-900 leading-snug ${item.done ? 'line-through text-slate-500' : ''}">${item.title}</h3>
-                ${item.notes ? `<p class="text-[11px] text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mt-2 leading-relaxed">${item.notes}</p>` : ''}
+                <h3 class="text-sm font-bold text-slate-900 ${item.done ? 'line-through text-slate-500' : ''}">${item.title}</h3>
+                ${item.notes ? `<p class="text-[11px] text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mt-2">${item.notes}</p>` : ''}
                 <div class="mt-2">
-                  <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-semibold transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-                    <span>導航 / 地圖</span>
-                  </a>
+                  <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold">📍 導航 / 地圖</a>
                 </div>
               </div>
-
-              <!-- Reorder Buttons -->
               <div class="flex flex-col gap-1 shrink-0">
-                <button onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-slate-50 text-slate-400 hover:text-slate-700 hover:bg-slate-100 disabled:opacity-25 flex items-center justify-center text-xs transition">▲</button>
-                <button onclick="moveItem(${idx}, 1)" ${idx === dayObj.items.length - 1 ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-slate-50 text-slate-400 hover:text-slate-700 hover:bg-slate-100 disabled:opacity-25 flex items-center justify-center text-xs transition">▼</button>
+                <button onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-slate-50 text-slate-400 disabled:opacity-25 text-xs">▲</button>
+                <button onclick="moveItem(${idx}, 1)" ${idx === dayObj.items.length - 1 ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-slate-50 text-slate-400 disabled:opacity-25 text-xs">▼</button>
               </div>
             </div>
           </div>
@@ -803,35 +670,24 @@
 
     function toggleItemDone(itemId) {
       const item = state.days[currentDayIndex].items.find(i => i.id === itemId);
-      if (item) {
-        item.done = !item.done;
-        saveState();
-        renderItinerary();
-      }
+      if (item) { item.done = !item.done; saveState(); renderItinerary(); }
     }
-
     function moveItem(index, direction) {
       const items = state.days[currentDayIndex].items;
       const targetIndex = index + direction;
       if (targetIndex < 0 || targetIndex >= items.length) return;
       [items[index], items[targetIndex]] = [items[targetIndex], items[index]];
-      saveState();
-      renderItinerary();
+      saveState(); renderItinerary();
     }
-
-    // Item Modal
     function openItemModal(itemId = null) {
       const modal = document.getElementById('item-modal');
-      const titleEl = document.getElementById('item-modal-title');
-      const subEl = document.getElementById('item-modal-subtitle');
-      const delBtn = document.getElementById('btn-delete-item');
       const dayObj = state.days[currentDayIndex];
-      subEl.textContent = `Day ${dayObj.day} · ${dayObj.date} (${dayObj.weekday}) · ${dayObj.tag}`;
-
+      document.getElementById('item-modal-subtitle').textContent = `Day ${dayObj.day} · ${dayObj.date} (${dayObj.weekday}) · ${dayObj.tag}`;
+      const delBtn = document.getElementById('btn-delete-item');
       if (itemId) {
         const item = dayObj.items.find(i => i.id === itemId);
         if (!item) return;
-        titleEl.textContent = '編輯行程';
+        document.getElementById('item-modal-title').textContent = '編輯行程';
         document.getElementById('edit-item-id').value = item.id;
         document.getElementById('input-time').value = item.time;
         document.getElementById('input-category').value = item.category;
@@ -841,7 +697,7 @@
         document.getElementById('input-notes').value = item.notes || '';
         delBtn.classList.remove('hidden');
       } else {
-        titleEl.textContent = '新增行程';
+        document.getElementById('item-modal-title').textContent = '新增行程';
         document.getElementById('edit-item-id').value = '';
         document.getElementById('input-time').value = '14:00';
         document.getElementById('input-category').value = dayObj.tag === '迪士尼' ? '樂園' : '景點';
@@ -853,11 +709,7 @@
       }
       modal.classList.remove('hidden');
     }
-
-    function closeItemModal() {
-      document.getElementById('item-modal').classList.add('hidden');
-    }
-
+    function closeItemModal() { document.getElementById('item-modal').classList.add('hidden'); }
     function saveItineraryItem(e) {
       e.preventDefault();
       const id = document.getElementById('edit-item-id').value;
@@ -872,140 +724,73 @@
       const items = state.days[currentDayIndex].items;
       if (id) {
         const idx = items.findIndex(i => i.id === id);
-        if (idx !== -1) {
-          items[idx] = { ...items[idx], ...payload };
-        }
-        showToast('已更新行程');
+        if (idx !== -1) items[idx] = { ...items[idx], ...payload };
       } else {
         items.push({ id: 'item-' + Date.now(), ...payload, done: false });
-        showToast('已新增行程');
       }
-      saveState();
-      renderItinerary();
-      closeItemModal();
+      saveState(); renderItinerary(); closeItemModal(); showToast('已儲存行程');
     }
-
     function deleteCurrentItem() {
       const id = document.getElementById('edit-item-id').value;
-      if (!id) return;
       state.days[currentDayIndex].items = state.days[currentDayIndex].items.filter(i => i.id !== id);
-      saveState();
-      renderItinerary();
-      closeItemModal();
-      showToast('已刪除行程');
+      saveState(); renderItinerary(); closeItemModal(); showToast('已刪除行程');
     }
 
-    // Expense Logic (Pure Tracker with Payment Methods)
-    function toHKD(amount, currency) {
-      return Number(amount) * (RATE_TO_HKD[currency] || 1);
-    }
-
-    function fmtHKD(val) {
-      return 'HK$' + Math.round(val).toLocaleString();
-    }
-
-    function setExpenseFilter(method) {
-      expenseFilter = method;
-      renderExpenses();
-    }
+    function toHKD(amount, currency) { return Number(amount) * (RATE_TO_HKD[currency] || 1); }
+    function fmtHKD(val) { return 'HK$' + Math.round(val).toLocaleString(); }
+    function setExpenseFilter(method) { expenseFilter = method; renderExpenses(); }
 
     function renderExpenses() {
       const totalHKD = state.expenses.reduce((s, e) => s + toHKD(e.amount, e.currency), 0);
-      const totalTWD = totalHKD * HKD_TO_TWD;
-
       document.getElementById('expense-total-hkd').textContent = fmtHKD(totalHKD);
-      document.getElementById('expense-total-twd').textContent = `≈ NT$${Math.round(totalTWD).toLocaleString()}`;
+      document.getElementById('expense-total-twd').textContent = `≈ NT$${Math.round(totalHKD * HKD_TO_TWD).toLocaleString()}`;
 
-      // Currency totals
       const byCurrency = { HKD: 0, MOP: 0, TWD: 0 };
-      state.expenses.forEach(e => {
-        if (byCurrency[e.currency] !== undefined) byCurrency[e.currency] += Number(e.amount);
-      });
+      state.expenses.forEach(e => { if (byCurrency[e.currency] !== undefined) byCurrency[e.currency] += Number(e.amount); });
       document.getElementById('expense-currency-breakdown').innerHTML = Object.entries(byCurrency).map(([cur, val]) => `
-        <div class="bg-white/10 rounded-xl py-2 px-1">
-          <div class="text-[10px] text-slate-300">${cur}</div>
-          <div class="text-xs font-bold tabular-nums mt-0.5">${Math.round(val).toLocaleString()}</div>
-        </div>
+        <div class="bg-white/10 rounded-xl py-2 px-1"><div class="text-[10px] text-slate-300">${cur}</div><div class="text-xs font-bold mt-0.5">${Math.round(val).toLocaleString()}</div></div>
       `).join('');
 
-      // Payment method breakdown
       const methodTotals = {};
       Object.keys(PAYMENT_METHODS).forEach(m => methodTotals[m] = 0);
-      state.expenses.forEach(e => {
-        const m = e.method || '其他';
-        methodTotals[m] = (methodTotals[m] || 0) + toHKD(e.amount, e.currency);
-      });
-      document.getElementById('expense-method-breakdown').innerHTML = Object.entries(methodTotals)
-        .filter(([, val]) => val > 0)
-        .map(([m, val]) => {
-          const meta = PAYMENT_METHODS[m] || PAYMENT_METHODS['其他'];
-          return `
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-300">${meta.emoji} ${m}</span>
-              <span class="font-semibold text-white tabular-nums">${fmtHKD(val)}</span>
-            </div>
-          `;
-        }).join('') || `<div class="text-[11px] text-slate-400">尚無支出紀錄</div>`;
+      state.expenses.forEach(e => { const m = e.method || '其他'; methodTotals[m] = (methodTotals[m] || 0) + toHKD(e.amount, e.currency); });
+      document.getElementById('expense-method-breakdown').innerHTML = Object.entries(methodTotals).filter(([, v]) => v > 0).map(([m, v]) => {
+        const meta = PAYMENT_METHODS[m] || PAYMENT_METHODS['其他'];
+        return `<div class="flex items-center justify-between text-xs"><span class="text-slate-300">${meta.emoji} ${m}</span><span class="font-semibold text-white">${fmtHKD(v)}</span></div>`;
+      }).join('') || `<div class="text-[11px] text-slate-400">尚無支出紀錄</div>`;
 
-      // Filter chips
       const filterList = ['全部', ...Object.keys(PAYMENT_METHODS)];
       document.getElementById('expense-filter-chips').innerHTML = filterList.map(m => {
         const active = expenseFilter === m;
         const meta = PAYMENT_METHODS[m];
-        return `
-          <button onclick="setExpenseFilter('${m}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-            active
-              ? 'bg-slate-900 text-white border-slate-900'
-              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
-          }">
-            ${meta ? meta.emoji + ' ' : ''}${m}
-          </button>
-        `;
+        return `<button onclick="setExpenseFilter('${m}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200'}">${meta ? meta.emoji + ' ' : ''}${m}</button>`;
       }).join('');
 
-      const filtered = expenseFilter === '全部'
-        ? state.expenses
-        : state.expenses.filter(e => (e.method || '其他') === expenseFilter);
-
-      const listEl = document.getElementById('expense-list');
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-slate-400 text-xs border border-dashed border-slate-200">這個分類還沒有記帳紀錄</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(e => {
-        const hkdVal = toHKD(e.amount, e.currency);
+      const filtered = expenseFilter === '全部' ? state.expenses : state.expenses.filter(e => (e.method || '其他') === expenseFilter);
+      document.getElementById('expense-list').innerHTML = filtered.map(e => {
         const m = e.method || '其他';
         const meta = PAYMENT_METHODS[m] || PAYMENT_METHODS['其他'];
         return `
-          <div onclick="openExpenseModal('${e.id}')" class="bg-white rounded-2xl px-4 py-3 shadow-sm border border-slate-100 flex items-center justify-between cursor-pointer active:scale-[0.99] transition">
+          <div onclick="openExpenseModal('${e.id}')" class="bg-white rounded-2xl px-4 py-3 shadow-sm border border-slate-100 flex items-center justify-between cursor-pointer">
             <div class="min-w-0 pr-2">
               <div class="text-sm font-bold text-slate-800 truncate">${e.title}</div>
               <div class="flex items-center gap-1.5 mt-1">
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${meta.bg} ${meta.text} ${meta.border}">
-                  ${meta.emoji} ${m}
-                </span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${meta.bg} ${meta.text} ${meta.border}">${meta.emoji} ${m}</span>
                 <span class="text-[11px] text-slate-500">${e.currency} ${Number(e.amount).toLocaleString()}</span>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <div class="text-right">
-                <div class="text-sm font-bold text-slate-900 tabular-nums">${fmtHKD(hkdVal)}</div>
-                ${e.currency !== 'HKD' ? `<div class="text-[10px] text-slate-400">已折算港幣</div>` : ''}
-              </div>
-            </div>
+            <div class="text-sm font-bold text-slate-900">${fmtHKD(toHKD(e.amount, e.currency))}</div>
           </div>
         `;
       }).join('');
     }
 
     function openExpenseModal(expId = null) {
-      const titleEl = document.getElementById('expense-modal-title');
       const delBtn = document.getElementById('btn-delete-exp');
       if (expId) {
         const exp = state.expenses.find(e => e.id === expId);
         if (!exp) return;
-        titleEl.textContent = '編輯支出';
+        document.getElementById('expense-modal-title').textContent = '編輯支出';
         document.getElementById('edit-exp-id').value = exp.id;
         document.getElementById('exp-title').value = exp.title;
         document.getElementById('exp-amount').value = exp.amount;
@@ -1014,7 +799,7 @@
         if (radio) radio.checked = true;
         delBtn.classList.remove('hidden');
       } else {
-        titleEl.textContent = '新增旅遊支出';
+        document.getElementById('expense-modal-title').textContent = '新增旅遊支出';
         document.getElementById('edit-exp-id').value = '';
         document.getElementById('exp-title').value = '';
         document.getElementById('exp-amount').value = '';
@@ -1025,63 +810,44 @@
       }
       document.getElementById('expense-modal').classList.remove('hidden');
     }
-
-    function closeExpenseModal() {
-      document.getElementById('expense-modal').classList.add('hidden');
-    }
-
+    function closeExpenseModal() { document.getElementById('expense-modal').classList.add('hidden'); }
     function saveExpense(e) {
       e.preventDefault();
       const id = document.getElementById('edit-exp-id').value;
-      const title = document.getElementById('exp-title').value.trim();
-      const amount = Number(document.getElementById('exp-amount').value);
-      const currency = document.getElementById('exp-currency').value;
-      const method = document.querySelector('input[name="exp-method"]:checked').value;
-      if (!title || !amount) return;
-
+      const item = {
+        id: id || 'exp-' + Date.now(),
+        title: document.getElementById('exp-title').value.trim(),
+        amount: Number(document.getElementById('exp-amount').value),
+        currency: document.getElementById('exp-currency').value,
+        method: document.querySelector('input[name="exp-method"]:checked').value,
+      };
       if (id) {
-        const idx = state.expenses.findIndex(item => item.id === id);
-        if (idx !== -1) state.expenses[idx] = { id, title, amount, currency, method };
-        showToast('已更新記帳紀錄');
+        const idx = state.expenses.findIndex(x => x.id === id);
+        if (idx !== -1) state.expenses[idx] = item;
       } else {
-        state.expenses.unshift({ id: 'exp-' + Date.now(), title, amount, currency, method });
-        showToast('已新增記帳紀錄');
+        state.expenses.unshift(item);
       }
-      saveState();
-      renderExpenses();
-      closeExpenseModal();
+      saveState(); renderExpenses(); closeExpenseModal(); showToast('已儲存記帳');
     }
-
     function deleteCurrentExpense() {
       const id = document.getElementById('edit-exp-id').value;
-      if (!id) return;
-      state.expenses = state.expenses.filter(e => e.id !== id);
-      saveState();
-      renderExpenses();
-      closeExpenseModal();
-      showToast('已刪除記帳紀錄');
+      state.expenses = state.expenses.filter(x => x.id !== id);
+      saveState(); renderExpenses(); closeExpenseModal(); showToast('已刪除記帳');
     }
 
-    // Checklist Logic
     function renderChecklist() {
       const doneCount = state.checklist.filter(c => c.done).length;
       const total = state.checklist.length;
       document.getElementById('packing-progress-text').textContent = `${doneCount} / ${total}`;
       document.getElementById('packing-progress-bar').style.width = total ? `${(doneCount / total) * 100}%` : '0%';
-
       document.getElementById('checklist-items').innerHTML = state.checklist.map(c => `
         <div class="bg-white rounded-2xl px-3.5 py-3 shadow-sm border border-slate-100 flex items-center gap-3">
-          <button onclick="toggleChecklist('${c.id}')" class="shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition ${
-            c.done ? 'bg-brand-500 border-brand-500 text-white' : 'border-slate-300 bg-white'
-          }">
-            ${c.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' : ''}
-          </button>
+          <button onclick="toggleChecklist('${c.id}')" class="shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center ${c.done ? 'bg-brand-500 border-brand-500 text-white' : 'border-slate-300 bg-white'}">${c.done ? '✓' : ''}</button>
           <span class="flex-1 text-sm ${c.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${c.text}</span>
           <button onclick="deleteChecklist('${c.id}')" class="text-slate-300 hover:text-rose-500 px-1 text-sm">✕</button>
         </div>
       `).join('');
     }
-
     function addChecklistItem(e) {
       e.preventDefault();
       const input = document.getElementById('new-checklist-input');
@@ -1089,52 +855,23 @@
       if (!text) return;
       state.checklist.unshift({ id: 'c-' + Date.now(), text, done: false });
       input.value = '';
-      saveState();
-      renderChecklist();
-      showToast('已加入清單');
+      saveState(); renderChecklist(); showToast('已加入清單');
     }
-
     function toggleChecklist(id) {
       const item = state.checklist.find(c => c.id === id);
-      if (item) {
-        item.done = !item.done;
-        saveState();
-        renderChecklist();
-      }
+      if (item) { item.done = !item.done; saveState(); renderChecklist(); }
     }
-
     function deleteChecklist(id) {
       state.checklist = state.checklist.filter(c => c.id !== id);
-      saveState();
-      renderChecklist();
+      saveState(); renderChecklist();
     }
 
-    // Reset Modal
-    function openResetConfirm() {
-      document.getElementById('reset-modal').classList.remove('hidden');
-    }
-    function closeResetConfirm() {
-      document.getElementById('reset-modal').classList.add('hidden');
-    }
-    function confirmResetData() {
-      state = getDefaultData();
-      currentDayIndex = 0;
-      saveState();
-      renderAll();
-      closeResetConfirm();
-      showToast('已重置為預設 9 日行程並同步');
-    }
+    function openResetConfirm() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetConfirm() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetData() { state = getDefaultData(); currentDayIndex = 0; saveState(); renderAll(); closeResetConfirm(); showToast('已重置'); }
 
-    // Room & Cache Helpers
-    function openRoomModal() {
-      document.getElementById('input-room-code').value = roomCode;
-      document.getElementById('room-modal').classList.remove('hidden');
-    }
-
-    function closeRoomModal() {
-      document.getElementById('room-modal').classList.add('hidden');
-    }
-
+    function openRoomModal() { document.getElementById('input-room-code').value = roomCode; document.getElementById('room-modal').classList.remove('hidden'); }
+    function closeRoomModal() { document.getElementById('room-modal').classList.add('hidden'); }
     function applyRoomCode() {
       const raw = (document.getElementById('input-room-code').value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       if (!raw) return;
@@ -1142,94 +879,28 @@
       const url = new URL(window.location.href);
       url.searchParams.set('room', roomCode);
       window.history.replaceState({}, '', url.toString());
-      closeRoomModal();
-      subscribeToRoom();
-      showToast(`已切換至房號 ${roomCode}`);
+      closeRoomModal(); subscribeToRoom(); showToast(`已切換至 ${roomCode}`);
     }
-
     function copyShareLink() {
-      const isSandboxPreview =
-        window.location.protocol === 'blob:' ||
-        window.location.hostname.includes('usercontent.goog') ||
-        window.location.hostname.includes('scf.');
       const url = new URL(window.location.href);
       url.searchParams.set('room', roomCode);
-      // 避免在預覽沙盒中附加暫存重整參數，正式網域才附帶防快取參數
-      if (!isSandboxPreview) {
-        url.searchParams.set('v', String(Date.now()).slice(-6));
-      } else {
-        url.searchParams.delete('v');
-      }
-      const text = url.toString();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('已複製旅伴分享連結'))
-          .catch(() => fallbackCopyText(text));
-      } else {
-        fallbackCopyText(text);
-      }
+      navigator.clipboard?.writeText(url.toString()).then(() => showToast('已複製旅伴分享連結')).catch(() => showToast('請手動複製網址'));
     }
-
-    function fallbackCopyText(text) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast('已複製旅伴分享連結');
-      } catch (e) {
-        showToast('請手動複製網址列分享');
-      }
-      document.body.removeChild(temp);
-    }
-
     function forceReloadNoCache() {
-      const isSandboxPreview =
-        window.location.protocol === 'blob:' ||
-        window.location.hostname.includes('usercontent.goog') ||
-        window.location.hostname.includes('scf.');
-      if (isSandboxPreview) {
-        // Canvas 預覽僅支援單一獨立檔案，改為重新訂閱房號與重新渲染，不觸發跨頁跳轉
-        subscribeToRoom();
-        renderAll();
-        showToast('已在預覽模式重新同步');
-        return;
-      }
       const url = new URL(window.location.href);
       url.searchParams.set('room', roomCode);
       url.searchParams.set('v', String(Date.now()));
       window.location.replace(url.toString());
     }
 
-    // Expose inline event handlers to window (for ES module scope)
-    window.handleFabClick = handleFabClick;
-    window.switchTab = switchTab;
-    window.selectDay = selectDay;
-    window.toggleItemDone = toggleItemDone;
-    window.moveItem = moveItem;
-    window.openItemModal = openItemModal;
-    window.closeItemModal = closeItemModal;
-    window.saveItineraryItem = saveItineraryItem;
-    window.deleteCurrentItem = deleteCurrentItem;
-    window.setExpenseFilter = setExpenseFilter;
-    window.openExpenseModal = openExpenseModal;
-    window.closeExpenseModal = closeExpenseModal;
-    window.saveExpense = saveExpense;
-    window.deleteCurrentExpense = deleteCurrentExpense;
-    window.addChecklistItem = addChecklistItem;
-    window.toggleChecklist = toggleChecklist;
-    window.deleteChecklist = deleteChecklist;
-    window.openResetConfirm = openResetConfirm;
-    window.closeResetConfirm = closeResetConfirm;
-    window.confirmResetData = confirmResetData;
-    window.openRoomModal = openRoomModal;
-    window.closeRoomModal = closeRoomModal;
-    window.applyRoomCode = applyRoomCode;
-    window.copyShareLink = copyShareLink;
-    window.forceReloadNoCache = forceReloadNoCache;
+    Object.assign(window, {
+      handleFabClick, switchTab, selectDay, toggleItemDone, moveItem, openItemModal, closeItemModal,
+      saveItineraryItem, deleteCurrentItem, setExpenseFilter, openExpenseModal, closeExpenseModal,
+      saveExpense, deleteCurrentExpense, addChecklistItem, toggleChecklist, deleteChecklist,
+      openResetConfirm, closeResetConfirm, confirmResetData, openRoomModal, closeRoomModal,
+      applyRoomCode, copyShareLink, forceReloadNoCache
+    });
 
-    // Initial Render & Cloud Sync
     renderAll();
     initCloudSync();
   </script>
