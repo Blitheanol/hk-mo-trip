@@ -434,6 +434,7 @@
         <div class="bg-slate-50 rounded-2xl p-3 text-[11px] text-slate-500 leading-relaxed">
           <div>• 目前同步狀態：<strong id="modal-sync-status" class="text-slate-700">連線中</strong></div>
           <div>• 目前裝置 ID：<span id="modal-user-id" class="font-mono break-all text-slate-600">-</span></div>
+          <div class="mt-1">• 若顯示單機模式：請在 <code class="text-slate-700">index.html</code> 的 <code class="text-slate-700">MANUAL_FIREBASE_CONFIG</code> 填入 Firebase 金鑰後重新上傳。</div>
         </div>
       </div>
     </div>
@@ -450,131 +451,34 @@
     import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'macau2-hk7-trip';
-    const hasFirebaseConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
 
-    // Exchange rates to HKD for unified total
-    const RATE_TO_HKD = {
-      HKD: 1,
-      MOP: 0.97,
-      TWD: 0.24
-    };
-    const HKD_TO_TWD = 4.17;
-
-    const PAYMENT_METHODS = {
-      '信用卡': { emoji: '💳', bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-100' },
-      '現金': { emoji: '💵', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-100' },
-      '八達通': { emoji: '🚇', bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-100' },
-      '行動支付': { emoji: '📱', bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-100' },
-      '其他': { emoji: '🧾', bg: 'bg-slate-100', text: 'text-slate-600', border: 'border-slate-200' },
+    // 部署到 GitHub Pages 時，可在此填入 Firebase Web App 設定以啟用雙人雲端同步；
+    // 若欄位仍為空字串，程式會自動退回「單機模式」。
+    const MANUAL_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBRjQAAL-Ph3kGpf-AkY0blHKtXKnmDFI0",
+  authDomain: "hk-mo-trip.firebaseapp.com",
+  projectId: "hk-mo-trip",
+  storageBucket: "hk-mo-trip.firebasestorage.app",
+  messagingSenderId: "1085371028147",
+  appId: "1:1085371028147:web:a343634a289c51b6d696c6",
+  measurementId: "G-3P22L67P88"
     };
 
-    const CATEGORY_META = {
-      '景點': { emoji: '📍', bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-100' },
-      '美食': { emoji: '🍜', bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-100' },
-      '交通': { emoji: '🚇', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-100' },
-      '樂園': { emoji: '🏰', bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-100' },
-      '購物': { emoji: '🛍️', bg: 'bg-pink-50', text: 'text-pink-700', border: 'border-pink-100' },
-    };
-
-    function getDefaultData() {
-      return {
-        days: [
-          {
-            day: 1, date: '2/27', weekday: '六', tag: '澳門', title: '抵達澳門、氹仔路氹城',
-            items: [
-              { id: 'd1-1', time: '10:30', title: '抵達澳門國際機場 / 飯店寄放行李（澳門半島或氹仔）', category: '交通', cost: 0, notes: '先寄放行李，輕裝開始行程', done: false },
-              { id: 'd1-2', time: '12:00', title: '議事亭前地 & 黃枝記雲吞麵（經典老字號午餐）', category: '美食', cost: 180, notes: '必點鮮蝦雲吞麵、蝦子撈麵', done: false },
-              { id: 'd1-3', time: '14:00', title: '玫瑰聖母堂 & 戀愛巷', category: '景點', cost: 0, notes: '鵝黃色歐風教堂與粉彩巷弄很好拍', done: false },
-              { id: 'd1-4', time: '15:00', title: '大三巴牌坊 & 大砲台（澳門博物館）', category: '景點', cost: 30, notes: '澳門經典地標，可俯瞰舊城區', done: false },
-              { id: 'd1-5', time: '16:30', title: '瑪嘉烈蛋撻 / 義順牛奶公司（下午茶）', category: '美食', cost: 100, notes: '葡式蛋撻與雙皮燉奶', done: false },
-              { id: 'd1-6', time: '19:00', title: '路氹城夜景（巴黎人鐵塔、倫敦人、威尼斯人貢多拉）', category: '景點', cost: 0, notes: '室內連通道相通，步行拍照超美', done: false },
-              { id: 'd1-7', time: '20:30', title: '官也街晚餐 & 手信街散步', category: '美食', cost: 280, notes: '水蟹粥、豬扒包、莫義記雪糕', done: false }
-            ]
-          },
-          {
-            day: 2, date: '2/28', weekday: '日', tag: '澳門', title: '澳門半島世界遺產 → 傍晚前往香港',
-            items: [
-              { id: 'd2-1', time: '09:30', title: '龍環葡韻住宅式博物館', category: '景點', cost: 0, notes: '薄荷綠葡式別墅建築群', done: false },
-              { id: 'd2-2', time: '11:00', title: '路環市區漫步 & 安德魯餅店總店蛋撻', category: '美食', cost: 80, notes: '總店現烤出爐超酥香', done: false },
-              { id: 'd2-3', time: '12:30', title: '媽閣廟 & 海事博物館周邊午餐', category: '景點', cost: 160, notes: '感受澳門歷史港口風情', done: false },
-              { id: 'd2-4', time: '14:30', title: '澳門旅遊塔（高空觀景 / 自由選擇體驗）', category: '景點', cost: 320, notes: '可提前上網買觀景台套票', done: false },
-              { id: 'd2-5', time: '16:30', title: '永利皇宮觀光纜車 & 噴泉秀', category: '景點', cost: 0, notes: '免費搭乘觀光纜車看表演湖', done: false },
-              { id: 'd2-6', time: '19:00', title: '搭乘金巴（港珠澳大橋）或噴射飛航前往香港', category: '交通', cost: 130, notes: '建議預留約 1.5–2 小時含通關時間', done: false },
-              { id: 'd2-7', time: '21:00', title: '入住香港飯店（尖沙咀 / 旺角 / 中環）& 廟街宵夜', category: '美食', cost: 200, notes: '煲仔飯、牛雜、雞蛋仔', done: false }
-            ]
-          },
-          {
-            day: 3, date: '3/1', weekday: '一', tag: '香港', title: '香港市區經典探索',
-            items: [
-              { id: 'd3-1', time: '09:30', title: '澳洲牛奶公司 / 華星冰室早餐', category: '美食', cost: 120, notes: '炒蛋多士與港式奶茶', done: false },
-              { id: 'd3-2', time: '11:00', title: '搭乘天星小輪橫渡維多利亞港至中環', category: '交通', cost: 15, notes: '最經典又便宜的維港海上體驗', done: false },
-              { id: 'd3-3', time: '12:00', title: '中環半山扶手電梯、大館 & 蘭芳園午餐', category: '景點', cost: 150, notes: '絲襪奶茶始祖與歷史建築大館', done: false },
-              { id: 'd3-4', time: '14:30', title: '堅尼地城海濱散步 & 咖啡廳', category: '景點', cost: 120, notes: '新海旁街景與無敵海景咖啡', done: false },
-              { id: 'd3-5', time: '17:00', title: '山頂纜車上太平山（凌霄閣摩天台看日落與百萬夜景）', category: '景點', cost: 280, notes: '建議傍晚前上山卡位', done: false },
-              { id: 'd3-6', time: '20:00', title: '下山至中環 / 蘭桂坊晚餐', category: '美食', cost: 320, notes: '享受微醺夜晚', done: false }
-            ]
-          },
-          {
-            day: 4, date: '3/2', weekday: '二', tag: '迪士尼', title: '香港迪士尼樂園一日遊 (平日人潮少)',
-            items: [
-              { id: 'd4-1', time: '09:30', title: '前往香港迪士尼樂園（港鐵東涌線轉迪士尼線）', category: '交通', cost: 50, notes: '平日人潮較少，超推薦！', done: false },
-              { id: 'd4-2', time: '10:30', title: '魔雪奇緣世界（魔雪奇幻之旅）', category: '樂園', cost: 0, notes: '開園先衝新園區最省排隊時間', done: false },
-              { id: 'd4-3', time: '12:30', title: '園區主題午餐', category: '美食', cost: 280, notes: '可在皇家宴會廳或阿德爾港畔餐廳用餐', done: false },
-              { id: 'd4-4', time: '14:00', title: '灰熊山極速礦車、迷離大宅、鐵甲奇俠飛行之旅', category: '樂園', cost: 0, notes: '香港迪士尼必玩三大經典設施', done: false },
-              { id: 'd4-5', time: '16:30', title: '迪士尼森林河流之旅 / 獅子王慶典劇場', category: '樂園', cost: 0, notes: '邊看表演邊讓雙腳休息', done: false },
-              { id: 'd4-6', time: '18:30', title: '晚餐 & 採買伴手禮', category: '購物', cost: 350, notes: '美國小鎮大街商店超好買', done: false },
-              { id: 'd4-7', time: '20:00', title: '「迪士尼星夢光影之旅」夜間匯演（必看城堡煙火）', category: '樂園', cost: 0, notes: '建議提早 40 分鐘到城堡正前方卡位', done: false }
-            ]
-          },
-          {
-            day: 5, date: '3/3', weekday: '三', tag: '香港', title: '維多利亞港、尖沙咀與太平山頂',
-            items: [
-              { id: 'd5-1', time: '10:00', title: '黃大仙祠參拜', category: '景點', cost: 0, notes: '求籤祈福、欣賞紅柱建築', done: false },
-              { id: 'd5-2', time: '12:00', title: '深水埗地道小吃（合益泰腸粉、維記咖啡粉麵）', category: '美食', cost: 140, notes: '在地人最愛平價美食', done: false },
-              { id: 'd5-3', time: '14:00', title: '旺角漫步（女人街、金魚街、波鞋街、朗豪坊）', category: '購物', cost: 200, notes: '體驗熱鬧的九龍街頭文化', done: false },
-              { id: 'd5-4', time: '17:30', title: '尖沙咀海港城 / K11 MUSEA 逛街', category: '購物', cost: 300, notes: '質感設計商場與維港露台', done: false },
-              { id: 'd5-5', time: '20:00', title: '維多利亞港「幻彩詠香江」燈光匯演 & 星光大道散步', category: '景點', cost: 0, notes: '每晚 20:00 準時演出', done: false }
-            ]
-          },
-          {
-            day: 6, date: '3/4', weekday: '四', tag: '香港', title: '中環、上環、大館與蘭桂坊',
-            items: [
-              { id: 'd6-1', time: '09:30', title: '搭乘昂坪 360 纜車（建議水晶車廂）', category: '交通', cost: 450, notes: '腳下透明視野超壯觀', done: false },
-              { id: 'd6-2', time: '11:00', title: '天壇大佛 & 寶蓮禪寺', category: '景點', cost: 0, notes: '登上階梯近距離瞻仰大佛', done: false },
-              { id: 'd6-3', time: '12:30', title: '昂坪市集 / 山水豆腐花午餐', category: '美食', cost: 140, notes: '清甜滑嫩必吃豆腐花', done: false },
-              { id: 'd6-4', time: '14:30', title: '巴士前往大澳漁村（棚屋、出海看中華白海豚、蝦醬手信）', category: '景點', cost: 120, notes: '搭 21 號巴士約 20 分鐘', done: false },
-              { id: 'd6-5', time: '17:30', title: '返回東涌站，東薈城名店倉 Outlet 逛街晚餐', category: '購物', cost: 400, notes: '回市區前輕鬆挖寶吃飯', done: false }
-            ]
-          },
-          {
-            day: 7, date: '3/5', weekday: '五', tag: '香港', title: '旺角、油麻地與廟街夜市',
-            items: [
-              { id: 'd7-1', time: '10:00', title: '上環文武廟、摩羅上街古董街', category: '景點', cost: 0, notes: '古色古香的塔香與懷舊小物', done: false },
-              { id: 'd7-2', time: '12:00', title: '灣仔藍屋建築群 & 甘牌燒鵝 / 華星冰室午餐', category: '美食', cost: 240, notes: '米其林一星甘牌燒鵝', done: false },
-              { id: 'd7-3', time: '14:30', title: '體驗叮叮車（電車）前往銅鑼灣', category: '交通', cost: 10, notes: '坐上層吹風看街景', done: false },
-              { id: 'd7-4', time: '16:00', title: '銅鑼灣時代廣場 / 崇光百貨逛街', category: '購物', cost: 300, notes: '港島最熱鬧商圈之一', done: false },
-              { id: 'd7-5', time: '18:30', title: '跑馬地 / 銅鑼灣晚餐與糖水（佳佳甜品 / 聰嫂私房甜品）', category: '美食', cost: 260, notes: '楊枝甘露、芝麻糊必點', done: false }
-            ]
-          },
-          {
-            day: 8, date: '3/6', weekday: '六', tag: '香港', title: '赤柱/淺水灣或昂坪360一日遊',
-            items: [
-              { id: 'd8-1', time: '10:30', title: '西九文化區・M+ 博物館或香港故宮文化博物館（擇一）', category: '景點', cost: 240, notes: '建議提前線上購票', done: false },
-              { id: 'd8-2', time: '13:00', title: '圓方（Elements）商場午餐', category: '美食', cost: 220, notes: '環境舒適好逛', done: false },
-              { id: 'd8-3', time: '15:00', title: '尖沙咀採買伴手禮（珍妮曲奇小熊餅乾、檸檬王）', category: '購物', cost: 350, notes: '建議早點買避免完售', done: false },
-              { id: 'd8-4', time: '18:30', title: '雙人紀念日 / 結尾特色晚餐（維港海景餐廳）', category: '美食', cost: 800, notes: '建議提前訂位窗邊海景席', done: false }
-            ]
-          },
-          {
-            day: 9, date: '3/7', weekday: '日', tag: '香港', title: '伴手禮採買、返程',
-            items: [
-              { id: 'd9-1', time: '10:00', title: '飯店退房、寄放行李（或機場快綫預辦登機）', category: '交通', cost: 0, notes: '整理好戰利品準備出發', done: false },
-              { id: 'd9-2', time: '11:00', title: '港式飲茶早午餐（一點心 / 添好運）', category: '美食', cost: 220, notes: '酥皮焗叉燒包、鮮蝦腐皮捲', done: false },
-              { id: 'd9-3', time: '13:30', title: '最後補貨伴手禮', category: '購物', cost: 200, notes: '確認隨身與託運行李限制', done: false },
-              { id: 'd9-4', time: '15:30', title: '搭乘機場快綫或 A21 巴士前往香港國際機場', category: '交通', cost: 110, notes: '建議提早 2-2.5 小時抵機場', done: false },
-              { id: 'd9-5', time: '18:00', title: '機場免稅店 & 搭機返程', category: '交通', cost: 0, notes: '平安回家！', done: false }
-            ]
-          }
+    function resolveFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          return typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+        } catch (e) {
+          console.warn('無法解析注入的 Firebase 設定', e);
+        }
+      }
+      if (MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.projectId) {
+        return MANUAL_FIREBASE_CONFIG;
+      }
+      return null;
+    }
         ],
         checklist: [
           { id: 'c1', text: '護照 & 台胞證 / 港簽（確認效期 6 個月以上）', done: true },
@@ -703,13 +607,13 @@
     }
 
     async function initCloudSync() {
-      if (!hasFirebaseConfig) {
+      const firebaseConfig = resolveFirebaseConfig();
+      if (!firebaseConfig) {
         updateSyncBadge('單機模式', 'bg-slate-400');
         renderAll();
         return;
       }
       try {
-        const firebaseConfig = JSON.parse(__firebase_config);
         const app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
